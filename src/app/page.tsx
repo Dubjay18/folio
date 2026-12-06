@@ -1,4 +1,5 @@
 import { Arrow, Shell } from "@/components/chrome";
+import { PreviewLink } from "@/components/preview-link";
 import { getBlogPosts } from "@/data/blog";
 import { PROJECTS } from "@/data/projects";
 import { INDEX_ROWS, SITE, SOCIALS, TIMELINE } from "@/data/site";
@@ -18,10 +19,16 @@ export default async function Page() {
   return (
     <Shell>
       <section className="col intro" aria-labelledby="intro-title">
+        <p className="status">
+          <span className="status__dot" aria-hidden="true" />
+          Open to roles and contracts
+        </p>
         <h1 id="intro-title">
-          {SITE.fullName}
-          <span>Software &amp; applied AI engineer, {SITE.location.replace(", NG", ", Nigeria")}</span>
+          {SITE.fullName} <span className="faint">({SITE.name})</span>
         </h1>
+        <p className="role">
+          Software &amp; <span className="hl">applied AI</span> engineer in Lagos, Nigeria.
+        </p>
         <p>
           I build web apps, mobile apps and AI agents end to end: the interface, the Go or TypeScript service behind it,
           and the evals that tell you the agent actually works. Four years of shipping production systems in fintech and AI
@@ -42,7 +49,7 @@ export default async function Page() {
         </p>
       </section>
 
-      <section id="work" className="col block" aria-labelledby="work-title">
+      <section id="work" className="col block" data-reveal aria-labelledby="work-title">
         <h2 id="work-title">Selected work</h2>
         <ul className="rows">
           {PROJECTS.map((p) => {
@@ -54,6 +61,13 @@ export default async function Page() {
                   <span className="row__title">
                     {p.name}
                     {p.caseStudy && <Arrow />}
+                    <span className="tags">
+                      {p.tags.map((t) => (
+                        <span key={t} className={`tag ${/agent/i.test(t) ? "tag--a" : "tag--b"}`}>
+                          {t}
+                        </span>
+                      ))}
+                    </span>
                   </span>
                   <span className="row__sub">{p.blurb}</span>
                 </span>
@@ -75,7 +89,7 @@ export default async function Page() {
         </ul>
       </section>
 
-      <section className="col block" aria-labelledby="more-title">
+      <section className="col block" aria-labelledby="more-title" data-reveal>
         <h2 id="more-title">Open source &amp; experiments</h2>
         <ul className="rows rows--compact">
           {INDEX_ROWS.map(([name, type, stack, year]) => (
@@ -92,7 +106,7 @@ export default async function Page() {
         </ul>
       </section>
 
-      <section className="col block" aria-labelledby="exp-title">
+      <section className="col block" aria-labelledby="exp-title" data-reveal>
         <h2 id="exp-title">Experience</h2>
         <ul className="rows rows--compact">
           {TIMELINE.map((t) => {
@@ -101,7 +115,23 @@ export default async function Page() {
               <li className="row" key={t.co}>
                 <span className="row__main">
                   <span className="row__title">
-                    {title} <span className="faint">at</span> {t.co}
+                    {title} <span className="faint">at</span>{" "}
+                    {t.url ? (
+                      <PreviewLink href={t.url} preview={t.preview}>
+                        {t.co}
+                      </PreviewLink>
+                    ) : (
+                      t.co
+                    )}
+                    {t.client && (
+                      <>
+                        {" "}
+                        <span className="faint">for</span>{" "}
+                        <PreviewLink href={t.client.url} preview={t.client.preview}>
+                          {t.client.name}
+                        </PreviewLink>
+                      </>
+                    )}
                   </span>
                   {detail && <span className="row__sub">{detail.charAt(0).toUpperCase() + detail.slice(1)}.</span>}
                 </span>
@@ -112,7 +142,7 @@ export default async function Page() {
         </ul>
       </section>
 
-      <section id="writing" className="col block" aria-labelledby="wr-title">
+      <section id="writing" className="col block" data-reveal aria-labelledby="wr-title">
         <h2 id="wr-title">Writing</h2>
         {posts.length > 0 ? (
           <ul className="rows rows--compact">
@@ -143,7 +173,7 @@ export default async function Page() {
         </p>
       </section>
 
-      <section id="contact" className="col block" aria-labelledby="ct-title">
+      <section id="contact" className="col block" data-reveal aria-labelledby="ct-title">
         <h2 id="ct-title">Contact</h2>
         <p className="muted">
           Email is best:{" "}

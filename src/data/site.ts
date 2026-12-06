@@ -29,13 +29,31 @@ export const INDEX_ROWS = [
   ["Sanctum", "Encrypted TUI chat", "Go · NaCl · Bubble Tea", "2026"],
 ] as const;
 
-export const TIMELINE = [
-  { co: "Grupp", date: "Jul 2026 to Present", role: "Software Engineer: banking + BaaS platforms, consumer apps", tag: "Fintech" },
+export type Job = {
+  co: string;
+  date: string;
+  role: string;
+  tag: string;
+  /** Company website; left out where I don't have a confirmed address yet. */
+  url?: string;
+  /** Square-ish screenshot shown when hovering the company link. */
+  preview?: string;
+  /** The client product the work was for, when it differs from the employer. */
+  client?: { name: string; url: string; preview?: string };
+};
+
+export const TIMELINE: Job[] = [
+  { co: "Grupp", url: "https://trygrupp.africa", preview: "/companies/grupp.jpg", date: "Jul 2026 to Present", role: "Software Engineer: banking + BaaS platforms, consumer apps", tag: "Fintech" },
   { co: "Sovalabs", date: "Mar 2026 to Present", role: "Backend Engineer: loan repayment module, double-entry ledger", tag: "Fintech" },
-  { co: "Gearsparks Consulting", date: "Dec 2025 to Feb 2026", role: "Forward-Deployed Engineer: React/TypeScript, REST + GraphQL", tag: "Consulting" },
-  { co: "Mission Sync (now Throughline)", date: "Apr 2025 to Jan 2026", role: "Fullstack Engineer: V2 backend, observability, 40% faster incident resolution", tag: "SaaS" },
+  {
+    co: "Gearsparks Consulting",
+    client: { name: "WorkSage", url: "https://worksage.ai", preview: "/companies/worksage.jpg" },
+    date: "Dec 2025 to Feb 2026",
+    role: "Forward-Deployed Engineer: React/TypeScript, REST + GraphQL",
+    tag: "Consulting",
+  },
+  { co: "Mission Sync (now Throughline)", url: "https://throughline.team", preview: "/companies/throughline.jpg", date: "Apr 2025 to Jan 2026", role: "Fullstack Engineer: V2 backend, observability, 40% faster incident resolution", tag: "SaaS" },
   { co: "Cleverfolks", date: "Apr to Jul 2025", role: "Frontend Engineer: real-time agent comms, multi-agent dashboards", tag: "AI" },
-  { co: "Shippack", date: "Sep 2023 to Mar 2024", role: "Software Developer: real-time shipment tracking, pricing engine", tag: "Logistics" },
+  { co: "Shippack", url: "https://theshippack.com", preview: "/companies/shippack.jpg", date: "Sep 2023 to Mar 2024", role: "Software Developer: real-time shipment tracking, pricing engine", tag: "Logistics" },
   { co: "Codegarage Africa", date: "Mar to Sep 2023", role: "Frontend Developer: Next.js + TypeScript product build", tag: "Product" },
 ];
-

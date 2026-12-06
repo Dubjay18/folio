@@ -80,11 +80,11 @@ export default function CaseStudyPage({ params }: Params) {
           </dl>
         </header>
 
-        <div className="wide">
+        <div className="wide" data-reveal>
           <Walkthrough src={v.walkthrough} poster={v.poster} label={c.walkthrough.label} chapters={c.walkthrough.chapters} />
         </div>
 
-        <div className="col prose case-body">
+        <div className="col prose case-body" data-reveal>
           {c.story.map((s) => (
             <section key={s.eyebrow}>
               <h2>
@@ -96,7 +96,7 @@ export default function CaseStudyPage({ params }: Params) {
         </div>
 
         {c.gallery && (
-          <div className={`wide shots ${c.gallery.some((g) => g.tall) ? "shots--tall" : ""}`}>
+          <div data-reveal className={`wide shots ${c.gallery.some((g) => g.tall) ? "shots--tall" : ""}`}>
             {c.gallery.map((g) => (
               <figure key={g.src}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -107,7 +107,7 @@ export default function CaseStudyPage({ params }: Params) {
           </div>
         )}
 
-        <section className="col prose case-body" aria-labelledby="hl-title">
+        <section className="col prose case-body" aria-labelledby="hl-title" data-reveal>
           <h2 id="hl-title">
             <span className="faint">{c.highlight.eyebrow}.</span> {c.highlight.title} {c.highlight.serif}
           </h2>

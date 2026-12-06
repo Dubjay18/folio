@@ -1,5 +1,6 @@
 import { SITE, SOCIALS } from "@/data/site";
 import type { ReactNode } from "react";
+import { Reveal } from "./reveal";
 
 export function Arrow() {
   return (
@@ -46,6 +47,7 @@ export function Shell({ children }: { children: ReactNode }) {
           ))}
         </ul>
       </footer>
+      <Reveal />
     </>
   );
 }
