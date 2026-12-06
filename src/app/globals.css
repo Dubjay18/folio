@@ -87,8 +87,12 @@ p { text-wrap: pretty; }
 
 /* Header + footer ---------------------------------------------------- */
 .header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 40px 0; }
-.header__name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-.header__name::before { content: ""; width: 9px; height: 14px; border-radius: 1px; background: var(--accent); animation: caret 1.2s steps(1) infinite; }
+.header__name { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.header__name svg { transition: transform 0.5s var(--ease); }
+.logo__caret { animation: caret 1.2s steps(1) infinite; }
+.logo__spark { transform-origin: 49px 16.3px; transform-box: view-box; animation: spark 3s var(--ease) infinite; }
+@keyframes spark { 0%, 70%, 100% { transform: scale(1) rotate(0); } 80% { transform: scale(1.35) rotate(45deg); } }
+@media (hover: hover) { .header__name:hover svg { transform: rotate(-8deg) scale(1.06); } }
 @keyframes caret { 50% { opacity: 0; } }
 .header__nav, .footer__links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
 .header__nav a, .footer__links a { color: var(--muted); transition: color 0.2s ease; }
@@ -262,6 +266,37 @@ main { position: relative; z-index: 0; }
 @keyframes twinkle { 50% { opacity: 0.15; } }
 @media (max-width: 1100px) { .f3, .f6, .f7, .f8 { display: none; } .floater { opacity: 0.35; } }
 @media (max-width: 760px) { .floaters { display: none; } }
+
+/* Cursed-energy cursor (fine pointers only, enabled by JS) ------------- */
+.cc { --ce-1: #4cc9ff; --ce-2: #8b5cf6; }
+.cc > * { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 50; }
+.has-cc, .has-cc a, .has-cc button { cursor: none; }
+.has-cc.cc-text, .has-cc input, .has-cc textarea { cursor: auto; }
+.cc-core, .cc-aura { opacity: 0; transition: opacity 0.25s ease; will-change: translate; }
+.cc-on .cc-core, .cc-on .cc-aura { opacity: 1; }
+.cc-on.cc-text .cc-core, .cc-on.cc-text .cc-aura { opacity: 0; }
+.cc-core { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 99px; background: #eef3ff; box-shadow: 0 0 8px 2px var(--ce-1), 0 0 18px 4px color-mix(in srgb, var(--ce-2) 60%, transparent); transition: opacity 0.25s ease, transform 0.3s var(--ease); }
+.cc-aura { width: 36px; height: 36px; margin: -18px 0 0 -18px; transition: opacity 0.25s ease, width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease); }
+.cc-ring, .cc-seal { position: absolute; inset: 0; border-radius: 99px; }
+.cc-ring {
+  background: conic-gradient(from 0deg, var(--ce-1), var(--ce-2), transparent 40%, var(--ce-1) 60%, var(--ce-2), transparent 90%, var(--ce-1));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  filter: drop-shadow(0 0 4px var(--ce-1)) drop-shadow(0 0 8px var(--ce-2));
+  animation: cc-spin 1.6s linear infinite, cc-flicker 0.9s steps(3) infinite;
+}
+.cc-seal { inset: -7px; border: 1px dashed color-mix(in srgb, var(--ce-2) 70%, transparent); opacity: 0; transform: scale(0.7) rotate(0deg); transition: opacity 0.3s ease, transform 0.5s var(--ease); }
+.cc-hover .cc-aura { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+.cc-hover .cc-core { transform: scale(0.6); }
+.cc-hover .cc-seal { opacity: 1; transform: scale(1); animation: cc-spin 6s linear infinite reverse; }
+.cc-down .cc-ring { --ce-1: #ff2d55; --ce-2: #0b0b0b; filter: drop-shadow(0 0 6px #ff2d55) drop-shadow(0 0 2px #000); }
+.cc-down .cc-core { transform: scale(1.8); background: #ff2d55; box-shadow: 0 0 10px 3px #ff2d55, 0 0 2px 6px #000; }
+.cc-wisp, .cc-spark { position: fixed; border-radius: 99px; pointer-events: none; }
+.cc-wisp { background: radial-gradient(circle, #dff3ff 0%, #4cc9ff 40%, rgba(139, 92, 246, 0) 72%); filter: blur(0.5px); mix-blend-mode: screen; }
+.cc-spark { background: #ff2d55; box-shadow: 0 0 6px 1px #ff2d55, 0 0 0 1px #000; }
+@media (prefers-color-scheme: light) { .cc-wisp { mix-blend-mode: normal; background: radial-gradient(circle, #8b5cf6 0%, #4cc9ff 45%, rgba(76, 201, 255, 0) 72%); } }
+@keyframes cc-spin { to { rotate: 360deg; } }
+@keyframes cc-flicker { 0% { opacity: 1; } 33% { opacity: 0.75; } 66% { opacity: 0.95; } }
 
 /* Scroll reveal: only applied to blocks below the fold once JS runs. ---- */
 [data-reveal].is-waiting { opacity: 0; transform: translateY(24px); }

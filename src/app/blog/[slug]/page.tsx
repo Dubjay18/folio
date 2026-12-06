@@ -25,28 +25,24 @@ export async function generateMetadata({
     summary: description,
     image,
   } = post.metadata;
-  let ogImage = image ? `${SITE.url}${image}` : `${SITE.url}/og?title=${title}`;
 
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title,
       description,
       type: "article",
       publishedTime,
       url: `${SITE.url}/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
+      ...(image ? { images: [{ url: image }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage],
+      ...(image ? { images: [image] } : {}),
     },
   };
 }
@@ -77,9 +73,7 @@ export default async function Blog({
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: post.metadata.image
-              ? `${SITE.url}${post.metadata.image}`
-              : `${SITE.url}/og?title=${post.metadata.title}`,
+            image: post.metadata.image ? `${SITE.url}${post.metadata.image}` : `${SITE.url}/blog/opengraph-image`,
             url: `${SITE.url}/blog/${post.slug}`,
             author: { "@type": "Person", name: SITE.name },
           }),

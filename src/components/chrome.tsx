@@ -1,5 +1,7 @@
 import { SITE, SOCIALS } from "@/data/site";
 import type { ReactNode } from "react";
+import { CursedCursor } from "./cursed-cursor";
+import { Logo } from "./logo";
 import { Reveal } from "./reveal";
 
 export function Arrow() {
@@ -21,7 +23,8 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="col header">
-        <a className="header__name" href="/">
+        <a className="header__name" href="/" aria-label={`${SITE.name}, home`}>
+          <Logo size={26} />
           {SITE.name}
         </a>
         <nav aria-label="Primary">
@@ -48,6 +51,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </ul>
       </footer>
       <Reveal />
+      <CursedCursor />
     </>
   );
 }

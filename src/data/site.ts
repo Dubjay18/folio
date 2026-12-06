@@ -3,15 +3,16 @@
 export const SITE = {
   name: "Jay",
   fullName: "Yanfunmi Jeje",
-  title: "Jay | Software & Applied AI Engineer",
+  title: "Jay (Yanfunmi Jeje) · Software & Applied AI Engineer",
   description:
-    "Jay is an independent software and applied AI engineer building web apps, mobile apps and AI agents, end to end. Open to contracts and full-time roles.",
+    "Yanfunmi Jeje (Jay) is a software and applied AI engineer in Lagos building web apps, mobile apps and AI agents end to end in Go and TypeScript. Open to roles and contracts.",
   url: "https://jayfolio.dev",
   location: "Lagos, NG",
   email: "jejeniyi7@gmail.com",
   resume: "/resume.pdf",
   cal: "https://cal.com/dubjay/quick-chat",
   medium: "https://medium.com/@jejeniyi7",
+  twitter: "@d_honouredOne",
   mediumFeed: "https://medium.com/feed/@jejeniyi7",
 } as const;
 

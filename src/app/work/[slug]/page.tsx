@@ -1,6 +1,7 @@
 import { Arrow, Shell } from "@/components/chrome";
 import { Walkthrough } from "@/components/walkthrough";
 import { CASE_STUDIES, projectBySlug, videoFor } from "@/data/projects";
+import { SITE } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -13,10 +14,14 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Params): Metadata {
   const p = projectBySlug(params.slug);
   if (!p) return {};
+  const title = `${p.name}: case study`;
   return {
-    title: `${p.name} case study`,
+    title,
     description: p.blurb,
-    openGraph: { images: [videoFor(p.slug).poster] },
+    keywords: [p.name, ...p.tags, ...p.stack.split(" · ")],
+    alternates: { canonical: `/work/${p.slug}` },
+    openGraph: { title, description: p.blurb, url: `/work/${p.slug}`, type: "article", videos: [{ url: `${SITE.url}${videoFor(p.slug).walkthrough}` }] },
+    twitter: { card: "summary_large_image", title, description: p.blurb },
   };
 }
 
@@ -34,6 +39,23 @@ export default function CaseStudyPage({ params }: Params) {
 
   return (
     <Shell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: p.name,
+            headline: `${p.name}: case study`,
+            description: p.blurb,
+            url: `${SITE.url}/work/${p.slug}`,
+            dateCreated: p.year,
+            keywords: p.stack,
+            author: { "@type": "Person", name: SITE.fullName, url: SITE.url },
+            ...(c.links[0] ? { sameAs: c.links.map((l) => l.href) } : {}),
+          }),
+        }}
+      />
       <article>
         <header className="col case-head">
           <a className="back" href="/#work">

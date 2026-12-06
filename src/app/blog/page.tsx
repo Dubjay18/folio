@@ -5,6 +5,7 @@ import { SITE } from "@/data/site";
 export const metadata = {
   title: "Writing",
   description: "Notes on agents, LLM infrastructure, Go and shipping software end to end.",
+  alternates: { canonical: "/blog" },
 };
 
 // Re-fetch the Medium feed at most once an hour.

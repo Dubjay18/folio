@@ -5,6 +5,32 @@ import { getBlogPosts } from "@/data/blog";
 import { PROJECTS } from "@/data/projects";
 import { INDEX_ROWS, SITE, SOCIALS, TIMELINE } from "@/data/site";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#person`,
+      name: SITE.fullName,
+      alternateName: SITE.name,
+      url: SITE.url,
+      image: `${SITE.url}/icon-512.png`,
+      jobTitle: "Software & Applied AI Engineer",
+      worksFor: { "@type": "Organization", name: TIMELINE[0].co, url: TIMELINE[0].url },
+      address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+      knowsAbout: ["Go", "TypeScript", "AI agents", "LLM evaluation", "Next.js", "React Native", "PostgreSQL"],
+      sameAs: SOCIALS.map((s) => s.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: `${SITE.fullName} (${SITE.name})`,
+      publisher: { "@id": `${SITE.url}/#person` },
+    },
+  ],
+};
+
 // Re-fetch the Medium feed at most once an hour.
 export const revalidate = 3600;
 
@@ -19,6 +45,7 @@ export default async function Page() {
 
   return (
     <Shell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Floaters />
       <section className="col intro" aria-labelledby="intro-title">
         <p className="status">
