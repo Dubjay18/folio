@@ -1,5 +1,5 @@
 import { Shell } from "@/components/chrome";
-import { CASE_MENU, CASE_NAV, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -25,28 +25,24 @@ export async function generateMetadata({
     summary: description,
     image,
   } = post.metadata;
-  let ogImage = image ? `${SITE.url}${image}` : `${SITE.url}/og?title=${title}`;
 
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title,
       description,
       type: "article",
       publishedTime,
       url: `${SITE.url}/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
+      ...(image ? { images: [{ url: image }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage],
+      ...(image ? { images: [image] } : {}),
     },
   };
 }
@@ -65,7 +61,7 @@ export default async function Blog({
   }
 
   return (
-    <Shell variant="page" nav={CASE_NAV} menu={CASE_MENU}>
+    <Shell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -77,30 +73,20 @@ export default async function Blog({
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: post.metadata.image
-              ? `${SITE.url}${post.metadata.image}`
-              : `${SITE.url}/og?title=${post.metadata.title}`,
+            image: post.metadata.image ? `${SITE.url}${post.metadata.image}` : `${SITE.url}/blog/opengraph-image`,
             url: `${SITE.url}/blog/${post.slug}`,
             author: { "@type": "Person", name: SITE.name },
           }),
         }}
       />
-      <section className="wrap case-hero hero" aria-labelledby="post-title">
-        <div className="tagrow" data-hero-fade>
-          <a className="back u" href="/blog">
-            ← Writing
-          </a>
-          <span className="end" style={{ alignSelf: "center" }}>
-            {formatDate(post.metadata.publishedAt)}
-          </span>
-        </div>
-        <h1 id="post-title" className="disp h2" style={{ marginTop: 20 }}>
-          {post.metadata.title}
-        </h1>
-      </section>
-      <section className="wrap" style={{ paddingBottom: "clamp(72px,9vw,128px)" }}>
-        <article className="prose" dangerouslySetInnerHTML={{ __html: post.source }} />
-      </section>
+      <article className="col case-head">
+        <a className="back" href="/blog">
+          ← Writing
+        </a>
+        <h1 id="post-title">{post.metadata.title}</h1>
+        <p className="faint">{formatDate(post.metadata.publishedAt)}</p>
+        <div className="prose" dangerouslySetInnerHTML={{ __html: post.source }} />
+      </article>
     </Shell>
   );
 }
