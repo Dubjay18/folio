@@ -23,12 +23,12 @@ export const SOCIALS = [
   { label: "Medium", href: SITE.medium },
 ] as const;
 
-export const INDEX_ROWS = [
-  ["Warden", "LLM gateway + observability", "Self-hosted · single binary · Next.js", "2026 · in build"],
-  ["PrivateTM", "Private payments + prediction market", "Go · Chainlink CRE · Solidity · CCIP", "2026"],
-  ["Specter", "Shadow traffic mirror + divergence analysis", "Go · consistent hashing · gossip", "2026"],
-  ["Sanctum", "Encrypted TUI chat", "Go · NaCl · Bubble Tea", "2026"],
-] as const;
+export const INDEX_ROWS: { name: string; type: string; stack: string; year: string; href?: string }[] = [
+  { name: "Warden", type: "LLM gateway + observability", stack: "Self-hosted · single binary · Next.js", year: "2026 · in build" },
+  { name: "PrivateTM", type: "Private payments + prediction market", stack: "Go · Chainlink CRE · Solidity · CCIP", year: "2026" },
+  { name: "Specter", type: "Shadow traffic mirror + divergence analysis", stack: "Go · consistent hashing · gossip", year: "2026", href: "https://github.com/Dubjay18/Specter" },
+  { name: "Sanctum", type: "Encrypted TUI chat", stack: "Go · NaCl · Bubble Tea", year: "2026", href: "https://github.com/Dubjay18/sanctumV3" },
+];
 
 export type Job = {
   co: string;

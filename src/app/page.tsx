@@ -130,17 +130,37 @@ export default async function Page() {
       <section className="col block" aria-labelledby="more-title" data-reveal>
         <h2 id="more-title">Open source &amp; experiments</h2>
         <ul className="rows rows--compact">
-          {INDEX_ROWS.map(([name, type, stack, year]) => (
-            <li className="row" key={name}>
-              <span className="row__main">
-                <span className="row__title">{name}</span>
-                <span className="row__sub">
-                  {type}. {stack}.
+          {INDEX_ROWS.map((r) => {
+            const body = (
+              <>
+                <span className="row__main">
+                  <span className="row__title">
+                    {r.name}
+                    {r.href && (
+                      <span className="ext" aria-label="(opens on GitHub)">
+                        ↗
+                      </span>
+                    )}
+                  </span>
+                  <span className="row__sub">
+                    {r.type}. {r.stack}.
+                  </span>
                 </span>
-              </span>
-              <span className="row__meta">{year}</span>
-            </li>
-          ))}
+                <span className="row__meta">{r.year}</span>
+              </>
+            );
+            return (
+              <li key={r.name}>
+                {r.href ? (
+                  <a className="row" href={r.href} target="_blank" rel="noopener noreferrer">
+                    {body}
+                  </a>
+                ) : (
+                  <div className="row">{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
