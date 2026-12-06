@@ -86,7 +86,7 @@ p { text-wrap: pretty; }
 }
 
 /* Header + footer ---------------------------------------------------- */
-.header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 40px 0; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 40px 0; }
 .header__name { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
 .header__name svg { transition: transform 0.5s var(--ease); }
 .logo__caret { animation: caret 1.2s steps(1) infinite; }
