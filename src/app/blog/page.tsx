@@ -1,6 +1,6 @@
 import { Shell } from "@/components/chrome";
 import { getBlogPosts } from "@/data/blog";
-import { CASE_MENU, CASE_NAV, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 
 export const metadata = {
   title: "Writing",
@@ -23,51 +23,38 @@ export default async function BlogPage() {
   );
 
   return (
-    <Shell variant="page" nav={CASE_NAV} menu={CASE_MENU}>
-      <section className="wrap case-hero hero" aria-labelledby="blog-title">
-        <div className="tagrow" data-hero-fade>
-          <a className="back u" href="/#writing">
-            ← Home
-          </a>
-          <span className="end" style={{ alignSelf: "center" }}>
-            {posts.length} posts
-          </span>
-        </div>
-        <h1 id="blog-title" className="disp case-title">
-          <span className="line">
-            <span>Writing</span>
-          </span>
-        </h1>
-        <p className="case-lede" data-hero-fade>
-          Building in public: agent harnesses, LLM gateways, RAG from scratch and <span className="serif">build logs.</span>
-        </p>
+    <Shell>
+      <section className="col case-head" aria-labelledby="blog-title">
+        <a className="back" href="/">
+          ← Home
+        </a>
+        <h1 id="blog-title">Writing</h1>
+        <p className="lede">Agent harnesses, LLM gateways, RAG from scratch and build logs.</p>
       </section>
 
-      <section className="wrap section" style={{ paddingTop: 0 }} aria-label="All posts">
+      <section className="col block" aria-label="All posts">
         {posts.length === 0 ? (
           <p className="muted">
             The feed is quiet right now.{" "}
-            <a className="u accent" href={SITE.medium}>
-              Read on Medium →
+            <a className="link" href={SITE.medium}>
+              Read on Medium
             </a>
+            .
           </p>
         ) : (
-          <ol className="post-list">
+          <ul className="rows">
             {posts.map((p) => (
-              <li key={p.link} data-reveal>
-                <a href={p.link} target="_blank" rel="noopener noreferrer" data-cursor="Read">
-                  <span className="label post-list__date">{fmt(p.publishedAt)}</span>
-                  <span className="post-list__body">
-                    <span className="post-list__t">{p.title}</span>
-                    <span className="post-list__s">{p.summary}</span>
+              <li key={p.link}>
+                <a className="row" href={p.link} target="_blank" rel="noopener noreferrer">
+                  <span className="row__main">
+                    <span className="row__title">{p.title}</span>
+                    <span className="row__sub">{p.summary}</span>
                   </span>
-                  <span className="arrow post-list__arrow" aria-hidden="true">
-                    →
-                  </span>
+                  <span className="row__meta">{fmt(p.publishedAt)}</span>
                 </a>
               </li>
             ))}
-          </ol>
+          </ul>
         )}
       </section>
     </Shell>

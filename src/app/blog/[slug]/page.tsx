@@ -1,5 +1,5 @@
 import { Shell } from "@/components/chrome";
-import { CASE_MENU, CASE_NAV, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -65,7 +65,7 @@ export default async function Blog({
   }
 
   return (
-    <Shell variant="page" nav={CASE_NAV} menu={CASE_MENU}>
+    <Shell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -85,22 +85,14 @@ export default async function Blog({
           }),
         }}
       />
-      <section className="wrap case-hero hero" aria-labelledby="post-title">
-        <div className="tagrow" data-hero-fade>
-          <a className="back u" href="/blog">
-            ← Writing
-          </a>
-          <span className="end" style={{ alignSelf: "center" }}>
-            {formatDate(post.metadata.publishedAt)}
-          </span>
-        </div>
-        <h1 id="post-title" className="disp h2" style={{ marginTop: 20 }}>
-          {post.metadata.title}
-        </h1>
-      </section>
-      <section className="wrap" style={{ paddingBottom: "clamp(72px,9vw,128px)" }}>
-        <article className="prose" dangerouslySetInnerHTML={{ __html: post.source }} />
-      </section>
+      <article className="col case-head">
+        <a className="back" href="/blog">
+          ← Writing
+        </a>
+        <h1 id="post-title">{post.metadata.title}</h1>
+        <p className="faint">{formatDate(post.metadata.publishedAt)}</p>
+        <div className="prose" dangerouslySetInnerHTML={{ __html: post.source }} />
+      </article>
     </Shell>
   );
 }
