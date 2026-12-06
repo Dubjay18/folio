@@ -150,6 +150,8 @@ a.row:hover { background: var(--surface); }
 .row__main { display: flex; flex-direction: column; min-width: 0; }
 .row__title { font-weight: 500; }
 .row .arrow { color: var(--faint); }
+.row .ext { display: inline-block; margin-left: 0.3em; color: var(--accent-2); font-size: 0.85em; transition: transform 0.3s var(--ease); }
+@media (hover: hover) { a.row:hover .ext { transform: translate(2px, -2px); } }
 .row__sub { color: var(--muted); font-size: 15px; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .row__meta { font-family: var(--f-mono); font-size: 13px; color: var(--faint); white-space: nowrap; }
 .rows--compact .row { padding-block: 10px; }

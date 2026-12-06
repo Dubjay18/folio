@@ -20,6 +20,8 @@ export type Project = {
   blurb: string;
   stack: string;
   card: CardMedia;
+  /** Live site, for projects without a case study. */
+  url?: string;
   /** null when there is no case study yet */
   caseStudy: CaseStudy | null;
 };
@@ -194,6 +196,20 @@ export const PROJECTS: Project[] = [
         ],
       },
     },
+  },
+  {
+    slug: "genesysx",
+    n: "007",
+    name: "Genesys-X",
+    logo: "/work/genesysx/logo.svg",
+    tags: ["Web"],
+    status: "Live",
+    year: "2026",
+    blurb: "The site for a gym and equipment workshop in Ile-Ife: memberships and coaching, made-to-order racks and plates, and a six-question planner that returns a gym layout, equipment list and price.",
+    stack: "Next.js · TypeScript",
+    card: { kind: "browser", url: "genesysx.xyz" },
+    url: "https://www.genesysx.xyz",
+    caseStudy: null,
   },
   {
     slug: "deep-work",

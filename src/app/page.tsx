@@ -90,6 +90,11 @@ export default async function Page() {
                   <span className="row__title">
                     {p.name}
                     {p.caseStudy && <Arrow />}
+                    {!p.caseStudy && p.url && (
+                      <span className="ext" aria-label="(opens the live site)">
+                        ↗
+                      </span>
+                    )}
                     <span className="tags">
                       {p.tags.map((t) => (
                         <span key={t} className={`tag ${/agent/i.test(t) ? "tag--a" : "tag--b"}`}>
@@ -100,13 +105,17 @@ export default async function Page() {
                   </span>
                   <span className="row__sub">{p.blurb}</span>
                 </span>
-                <span className="row__meta">{p.caseStudy ? p.year : p.status}</span>
+                <span className="row__meta">{p.caseStudy || p.url ? p.year : p.status}</span>
               </>
             );
             return (
               <li key={p.slug}>
                 {p.caseStudy ? (
                   <a className="row" href={`/work/${p.slug}`}>
+                    {body}
+                  </a>
+                ) : p.url ? (
+                  <a className="row" href={p.url} target="_blank" rel="noopener noreferrer">
                     {body}
                   </a>
                 ) : (
