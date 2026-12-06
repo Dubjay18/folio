@@ -27,7 +27,21 @@ export function Reveal() {
       el.classList.add("is-waiting");
       io.observe(el);
     }
-    return () => io.disconnect();
+    // A jump (anchor link, End key) can skip past a block without it ever
+    // intersecting; show anything that ends up above the viewport too.
+    const onScroll = () => {
+      for (const el of els) {
+        if (el.classList.contains("is-waiting") && !el.classList.contains("is-in") && el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add("is-in");
+          io.unobserve(el);
+        }
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
   return null;
 }

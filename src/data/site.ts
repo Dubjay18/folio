@@ -38,13 +38,15 @@ export type Job = {
   url?: string;
   /** Square-ish screenshot shown when hovering the company link. */
   preview?: string;
+  /** Tile color for the preview card when there is no screenshot yet. */
+  brand?: string;
   /** The client product the work was for, when it differs from the employer. */
   client?: { name: string; url: string; preview?: string };
 };
 
 export const TIMELINE: Job[] = [
   { co: "Grupp", url: "https://trygrupp.africa", preview: "/companies/grupp.jpg", date: "Jul 2026 to Present", role: "Software Engineer: banking + BaaS platforms, consumer apps", tag: "Fintech" },
-  { co: "Sovalabs", date: "Mar 2026 to Present", role: "Backend Engineer: loan repayment module, double-entry ledger", tag: "Fintech" },
+  { co: "Sovalabs", url: "https://www.sovalabsltd.com", brand: "#1f9d55", date: "Mar 2026 to Present", role: "Backend Engineer: loan repayment module, double-entry ledger", tag: "Fintech" },
   {
     co: "Gearsparks Consulting",
     client: { name: "WorkSage", url: "https://worksage.ai", preview: "/companies/worksage.jpg" },
@@ -55,5 +57,5 @@ export const TIMELINE: Job[] = [
   { co: "Mission Sync (now Throughline)", url: "https://throughline.team", preview: "/companies/throughline.jpg", date: "Apr 2025 to Jan 2026", role: "Fullstack Engineer: V2 backend, observability, 40% faster incident resolution", tag: "SaaS" },
   { co: "Cleverfolks", date: "Apr to Jul 2025", role: "Frontend Engineer: real-time agent comms, multi-agent dashboards", tag: "AI" },
   { co: "Shippack", url: "https://theshippack.com", preview: "/companies/shippack.jpg", date: "Sep 2023 to Mar 2024", role: "Software Developer: real-time shipment tracking, pricing engine", tag: "Logistics" },
-  { co: "Codegarage Africa", date: "Mar to Sep 2023", role: "Frontend Developer: Next.js + TypeScript product build", tag: "Product" },
+  { co: "Codegarage Africa", url: "https://codegarage.africa", date: "Mar to Sep 2023", role: "Frontend Developer: Next.js + TypeScript product build", tag: "Product" },
 ];

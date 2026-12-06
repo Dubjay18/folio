@@ -234,6 +234,35 @@ a.row:hover { background: var(--surface); }
 .plink__card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 9px; }
 .plink__url { display: block; padding: 6px 4px 1px; font-family: var(--f-mono); font-size: 11px; color: var(--faint); }
 
+.plink__tile { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 3; padding: 16px; border-radius: 9px; color: #fff;
+  --tile: var(--accent-2);
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tile) 55%, #fff 0%), transparent 60%), linear-gradient(150deg, color-mix(in srgb, var(--tile) 85%, #000), color-mix(in srgb, var(--tile) 45%, #000)); }
+.plink__mono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); font-size: 20px; font-weight: 700; }
+.plink__name { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+
+/* Floating glyphs around the intro --------------------------------------- */
+main { position: relative; z-index: 0; }
+.floaters { position: absolute; inset: 0 0 auto; height: 760px; max-width: 1240px; margin-inline: auto; pointer-events: none; z-index: -1; overflow: hidden; }
+.floater { position: absolute; width: 44px; height: 44px; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; animation: drift 14s ease-in-out infinite alternate; }
+.tone-a { stroke: var(--accent); }
+.tone-b { stroke: var(--accent-2); }
+.f1 { left: 6%; top: 120px; width: 56px; height: 56px; animation-duration: 13s; }
+.f2 { right: 8%; top: 90px; width: 60px; height: 60px; animation-duration: 16s; animation-delay: -4s; }
+.f3 { left: 13%; top: 380px; width: 38px; height: 38px; animation-duration: 18s; animation-delay: -7s; }
+.f4 { right: 14%; top: 330px; animation-duration: 12s; animation-delay: -2s; }
+.f5 { right: 5%; top: 540px; width: 34px; height: 34px; animation-name: drift, twinkle; animation-duration: 15s, 3.4s; }
+.f6 { left: 4%; top: 600px; width: 52px; height: 52px; animation-duration: 17s; animation-delay: -9s; }
+.f7 { left: 22%; top: 40px; width: 26px; height: 26px; opacity: 0.4; animation-duration: 11s; }
+.f8 { right: 24%; top: 640px; width: 22px; height: 22px; opacity: 0.4; animation-duration: 10s; animation-delay: -5s; }
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(10px, -18px) rotate(8deg); }
+  100% { transform: translate(-8px, 12px) rotate(-6deg); }
+}
+@keyframes twinkle { 50% { opacity: 0.15; } }
+@media (max-width: 1100px) { .f3, .f6, .f7, .f8 { display: none; } .floater { opacity: 0.35; } }
+@media (max-width: 760px) { .floaters { display: none; } }
+
 /* Scroll reveal: only applied to blocks below the fold once JS runs. ---- */
 [data-reveal].is-waiting { opacity: 0; transform: translateY(24px); }
 [data-reveal].is-waiting .rows > li { opacity: 0; transform: translateY(10px); }

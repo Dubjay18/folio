@@ -6,10 +6,24 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * An external link that, on a mouse hover, shows a small screenshot of the
  * site floating next to the cursor. Touch and keyboard users get the plain link.
  */
-export function PreviewLink({ href, preview, children }: { href: string; preview?: string; children: ReactNode }) {
+export function PreviewLink({
+  href,
+  preview,
+  brand,
+  name,
+  children,
+}: {
+  href: string;
+  preview?: string;
+  /** Tile color for the fallback card shown when there is no screenshot. */
+  brand?: string;
+  name?: string;
+  children: ReactNode;
+}) {
   const card = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
   const pos = useRef({ x: 0, y: 0, raf: 0 });
+  const host = new URL(href).host.replace(/^www\./, "");
 
   useEffect(() => () => cancelAnimationFrame(pos.current.raf), []);
 
@@ -39,7 +53,7 @@ export function PreviewLink({ href, preview, children }: { href: string; preview
       target="_blank"
       rel="noopener noreferrer"
       onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse" || !preview) return;
+        if (e.pointerType !== "mouse") return;
         track(e);
         setOpen(true);
       }}
@@ -50,13 +64,18 @@ export function PreviewLink({ href, preview, children }: { href: string; preview
       <span className="plink__icon" aria-hidden="true">
         ↗
       </span>
-      {preview && (
-        <span ref={card} className={`plink__card${open ? " is-open" : ""}`} aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+      <span ref={card} className={`plink__card${open ? " is-open" : ""}`} aria-hidden="true">
+        {preview ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img src={preview} alt="" width={240} height={180} loading="lazy" />
-          <span className="plink__url">{new URL(href).host}</span>
-        </span>
-      )}
+        ) : (
+          <span className="plink__tile" style={brand ? { ["--tile" as string]: brand } : undefined}>
+            <span className="plink__mono">{(name ?? host).charAt(0)}</span>
+            <span className="plink__name">{name ?? host}</span>
+          </span>
+        )}
+        <span className="plink__url">{host}</span>
+      </span>
     </a>
   );
 }

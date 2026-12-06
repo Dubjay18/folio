@@ -1,4 +1,5 @@
 import { Arrow, Shell } from "@/components/chrome";
+import { Floaters } from "@/components/floaters";
 import { PreviewLink } from "@/components/preview-link";
 import { getBlogPosts } from "@/data/blog";
 import { PROJECTS } from "@/data/projects";
@@ -18,6 +19,7 @@ export default async function Page() {
 
   return (
     <Shell>
+      <Floaters />
       <section className="col intro" aria-labelledby="intro-title">
         <p className="status">
           <span className="status__dot" aria-hidden="true" />
@@ -117,7 +119,7 @@ export default async function Page() {
                   <span className="row__title">
                     {title} <span className="faint">at</span>{" "}
                     {t.url ? (
-                      <PreviewLink href={t.url} preview={t.preview}>
+                      <PreviewLink href={t.url} preview={t.preview} brand={t.brand} name={t.co}>
                         {t.co}
                       </PreviewLink>
                     ) : (
