@@ -201,7 +201,7 @@ export const PROJECTS: Project[] = [
     slug: "genesysx",
     n: "007",
     name: "Genesys-X",
-    logo: "/work/genesysx/logo.svg",
+    logo: "/work/genesysx/logo.png",
     tags: ["Web"],
     status: "Live",
     year: "2026",

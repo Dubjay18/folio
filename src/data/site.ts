@@ -25,7 +25,7 @@ export const SOCIALS = [
 
 export const INDEX_ROWS: { name: string; type: string; stack: string; year: string; href?: string }[] = [
   { name: "Warden", type: "LLM gateway + observability", stack: "Self-hosted · single binary · Next.js", year: "2026 · in build" },
-  { name: "PrivateTM", type: "Private payments + prediction market", stack: "Go · Chainlink CRE · Solidity · CCIP", year: "2026" },
+  { name: "PrivateTM", type: "Private payments + prediction market", stack: "Go · Chainlink CRE · Solidity · CCIP", year: "2026", href: "https://github.com/0xblocknerds/cre-private-market" },
   { name: "Specter", type: "Shadow traffic mirror + divergence analysis", stack: "Go · consistent hashing · gossip", year: "2026", href: "https://github.com/Dubjay18/Specter" },
   { name: "Sanctum", type: "Encrypted TUI chat", stack: "Go · NaCl · Bubble Tea", year: "2026", href: "https://github.com/Dubjay18/sanctumV3" },
 ];
