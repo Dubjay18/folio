@@ -56,7 +56,7 @@ export const TIMELINE: Job[] = [
     tag: "Consulting",
   },
   { co: "Mission Sync (now Throughline)", url: "https://throughline.team", preview: "/companies/throughline.jpg", date: "Apr 2025 to Jan 2026", role: "Fullstack Engineer: V2 backend, observability, 40% faster incident resolution", tag: "SaaS" },
-  { co: "Cleverfolks", date: "Apr to Jul 2025", role: "Frontend Engineer: real-time agent comms, multi-agent dashboards", tag: "AI" },
+  { co: "Cleverfolks", url: "https://cleverfolks.ai", date: "Apr to Jul 2025", role: "Frontend Engineer: real-time agent comms, multi-agent dashboards", tag: "AI" },
   { co: "Shippack", url: "https://theshippack.com", preview: "/companies/shippack.jpg", date: "Sep 2023 to Mar 2024", role: "Software Developer: real-time shipment tracking, pricing engine", tag: "Logistics" },
   { co: "Codegarage Africa", url: "https://codegarage.africa", date: "Mar to Sep 2023", role: "Frontend Developer: Next.js + TypeScript product build", tag: "Product" },
 ];
