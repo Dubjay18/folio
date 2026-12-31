@@ -317,3 +317,14 @@ main { position: relative; z-index: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
+
+.network {
+  display: block;
+  width: clamp(138px, 35vw, 170px);
+  height: auto;
+  margin: 20px auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.network:active { cursor: grabbing; }
+.network + .block { margin-top: 20px; }

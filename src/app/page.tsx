@@ -1,3 +1,4 @@
+import Network from "@/components/network";
 import { Arrow, Shell } from "@/components/chrome";
 import { Floaters } from "@/components/floaters";
 import { PreviewLink } from "@/components/preview-link";
@@ -77,6 +78,8 @@ export default async function Page() {
           ))}
         </p>
       </section>
+
+      <Network />
 
       <section id="work" className="col block" data-reveal aria-labelledby="work-title">
         <h2 id="work-title">Selected work</h2>
